@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zyra – Restaurant Promotions Made Easy</title>
+  <style>
+    /* ---- Base Styles ---- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+      color: #f0f0f0;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #00ffe7;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #1affc2;
+    }
+
+    /* ---- Navbar ---- */
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #8352b7;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      text-align: center;
+      padding: 100px 20px 80px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #8352b7, #d5a0d8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #bbb;
+      margin-bottom: 30px;
+    }
+
+    .cta-btn {
+      padding: 14px 32px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #8352b7, #d5a0d8);
+      color: #000;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* ---- Features ---- */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+
+    .feature {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: #e3e0e7;
+      font-weight: bold;
+    }
+
+    .feature p {
+      color: #ccc;
+      font-size: 16px;
+    }
+
+    /* ---- Code Section ---- */
+    .code-section {
+      text-align: center;
+      margin: 100px auto;
+      max-width: 900px;
+      padding: 0 20px;
+    }
+
+    .code-section h3 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #8352b7;
+    }
+
+    pre {
+      background: #111;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: left;
+      overflow-x: auto;
+      box-shadow: inset 0 0 10px rgba(0, 255, 231, 0.2);
+    }
+
+    /* ---- Demo Section ---- */
+.demo {
+  text-align: center;
+  margin: 100px auto;
+  max-width: 1100px;
+  padding: 0 20px;
+}
+
+.demo h3 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #8352b7;
+}
+
+.demo-sub {
+  color: #aaa;
+  margin-bottom: 40px;
+  font-size: 18px;
+}
+
+.demo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.demo-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.demo-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.demo-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.demo-item .caption {
+  display: block;
+  padding: 14px;
+  font-size: 15px;
+  color: #ddd;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+/* ---- Modal Overlay ---- */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  display: none; /* hidden by default */
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+/* ---- Modal Box ---- */
+.modal {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 30px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+  animation: fadeInScale 0.3s ease;
+  position: relative;
+  text-align: left;
+}
+
+.modal h2 {
+  margin-bottom: 10px;
+  color: #8352b7;
+}
+
+.modal label {
+  display: block;
+  font-size: 14px;
+  margin: 12px 0 6px;
+  color: #ccc;
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2a2a2a;
+  color: #f0f0f0;
+  font-size: 15px;
+}
+
+.modal input:focus {
+  outline: 2px solid #8352b7;
+}
+
+/* ---- Close Button ---- */
+.close-btn {
+  position: absolute;
+  top: 12px; right: 16px;
+  font-size: 22px;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #fff;
+}
+
+/* ---- Submit Button ---- */
+.submit-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #8352b7, #d5a0d8);
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: scale(1.03);
+}
+
+/* ---- Animation ---- */
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 14px;
+      color: #777;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <h1>Zyra</h1>
+    <!-- <nav>
+      <a href="#features">Features</a> |
+      <a href="#code">Integration</a> |
+      <a href="#contact">Contact</a>
+    </nav> -->
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Boost Your Restaurant Promotions Instantly</h2>
+    <p>Add <strong>one line of code</strong> to your website and start showing time-based promotions from your very own admin dashboard.</p>
+    <button class="cta-btn">Get Started</button>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features">
+    <div class="feature">
+      <h3>⚡ One-Line Install</h3>
+      <p>Simply paste our script tag once and you’re done. No redesign, no coding headaches.</p>
+    </div>
+    <div class="feature">
+      <h3>🛠 Admin Dashboard</h3>
+      <p>Create, schedule, and manage promotions anytime. Full control at your fingertips.</p>
+    </div>
+    <div class="feature">
+      <h3>⏱ Smart Scheduling</h3>
+      <p>Set start and end dates so your promotions appear only when you want them to.</p>
+    </div>
+  </section>
+
+  <!-- Code Example -->
+  <section id="code" class="code-section">
+    <h3>Integration Made Simple</h3>
+    <pre>
+&lt;script src="https://your-saas.com/widget.js" 
+        data-restaurant="pizza-palace"&gt;&lt;/script&gt;
+    </pre>
+    <p style="color:#bbb; margin-top:15px;">
+      That’s it. Add this line once and manage everything from your admin page.
+    </p>
+  </section>
+
+    <!-- Demo Section -->
+    <!-- <section id="demo" class="demo"`>
+        <h3>See It In Action</h3>
+        <p class="demo-sub">Preview the admin dashboard and how your promotions appear live on your site.</p>
+    
+        <div class="demo-gallery">
+          <div class="demo-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsKUAB3WoA889q6pkq76koBeYrJRMLFIuTtQ&s" alt="Admin Dashboard Demo">
+            <span class="caption">Manage promotions in your admin page</span>
+          </div>
+          <div class="demo-item">
+            <img src="https://assets.getsitecontrol.com/prod2/blog/lead-generation/pop-up-advertising/14.png?rev=110e7f017b" alt="Popup Promo Demo">
+            <span class="caption">Live popup promotion on your site</span>
+          </div>
+          <div class="demo-item">
+            <img src="https://www.imperfectlyhappy.com/wp-content/uploads/2020/12/setting-a-timer-to-get-things-done-top.jpg" alt="Scheduling Demo">
+            <span class="caption">Schedule start & end dates with ease</span>
+          </div>
+        </div>
+      </section> -->
+      <!-- Signup Modal -->
+<div id="signup-overlay" class="overlay">
+    <div class="modal">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Get Started</h2>
+      <p style="color:#bbb;margin-bottom:20px;">
+        Enter your details and we’ll reach out to set up a quick meeting.
+      </p>
+      <form id="signup-form">
+        <label>Restaurant Name</label>
+        <input type="text" name="restaurantName" required>
+  
+        <label>Contact Person</label>
+        <input type="text" name="contactName" required>
+  
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Phone</label>
+        <input type="number" name="phone" required>
+  
+        <label>Website (optional)</label>
+        <input type="url" name="website" placeholder="https://example.com">
+  
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+  
+    
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>© 2025 Zyra · Restaurant Promotions Made Simple</p>
+  </footer>
+
+  <script>
+    const overlay = document.getElementById("signup-overlay");
+    const openBtn = document.querySelector(".cta-btn");
+    const closeBtn = document.getElementById("closeModal");
+    const form = document.getElementById("signup-form");
+  
+    // Open modal
+    openBtn.addEventListener("click", () => {
+      overlay.style.display = "flex";
+    });
+  
+    // Close modal
+    closeBtn.addEventListener("click", () => {
+      overlay.style.display = "none";
+    });
+  
+    // Close when clicking outside
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.style.display = "none";
+    });
+  
+    // Handle form submission
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log("New signup lead:", data);
+  
+      // TODO: For now, just collect locally.
+      // Later you can POST this to your backend or Google Sheet.
+  
+      alert("Thanks " + data.contactName + "! We'll be in touch to schedule a meeting.");
+      overlay.style.display = "none";
+      form.reset();
+    });
+  </script>
+  
+</body>
+</html>
