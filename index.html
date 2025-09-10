@@ -481,19 +481,33 @@
     });
   
     // Handle form submission
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const data = Object.fromEntries(new FormData(form).entries());
-      console.log("New signup lead:", data);
   
-      // TODO: For now, just collect locally.
-      // Later you can POST this to your backend or Google Sheet.
+      try {
+        const res = await fetch("https://zyra-api.onrender.com/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
   
-      alert("Thanks " + data.contactName + "! We'll be in touch to schedule a meeting.");
+        const result = await res.json();
+        if (res.ok) {
+          alert("✅ Thanks " + data.contactName + "! Check your email for next steps.");
+        } else {
+          alert("❌ Error: " + result.error);
+        }
+      } catch (err) {
+        console.error(err);
+        alert("❌ Failed to submit form.");
+      }
+  
       overlay.style.display = "none";
       form.reset();
     });
   </script>
+  
   
 </body>
 </html>
